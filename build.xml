@@ -1,0 +1,41 @@
+<project name="MyJavaProject" default="test" basedir=".">
+    <property name="src.dir" value="src"/>
+    <property name="test.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="lib.dir" value="dist"/>
+    
+    <target name="init">
+        <mkdir dir="${build.dir}"/>
+    </target>
+
+    <target name="compile" depends="init">
+        <javac srcdir="${src.dir}" destdir="${build.dir}" />
+    </target>
+    
+    <target name="run" depends="compile">
+        <java classname="corewar.vue.graphics.Demo" classpath="${build.dir}" fork="true"/>
+    </target>
+
+    <target name="compile-tests" depends="compile">
+        <javac srcdir="${test.dir}" destdir="${build.dir}" classpath="${build.dir}"/>
+    </target>
+
+    <target name="test" depends="compile-tests">
+         <java classname="corewar.test.Test" 
+		  classpath="${build.dir}" 
+		  fork="true">
+	     <arg value="-ea"/>
+	 </java>
+    </target>
+
+
+    <target name="javadoc" depends="compile">
+        <javadoc destdir="./doc" sourcepath="${src.dir}" packagenames="corewar.*" />
+    </target>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir=".\docs"/>
+    </target>
+</project>
+
